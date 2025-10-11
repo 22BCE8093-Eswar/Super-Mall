@@ -1,0 +1,49 @@
+          
+          
+System Architecture Diagram (High-Level):
+
+            ┌───────────────────────────┐
+            │        Frontend UI        │
+            │  (HTML, CSS, JS)          │
+            └────────────┬──────────────┘
+                         │
+                         ▼
+            ┌───────────────────────────┐
+            │     Firebase Services     │
+            │  - Authentication         │
+            │  - Firestore Database     │
+            │  - Storage (Images)       │
+            └────────────┬──────────────┘
+                         │
+                         ▼
+            ┌───────────────────────────┐
+            │         Netlify           │
+            │   (Static Hosting + SSL)  │
+            └───────────────────────────┘
+
+
+Home Page
+ --------------------------------------
+|  LOGO   |   Login  |   Register      |
+|--------------------------------------|
+|       [Animation Image Burst]        |
+|  Welcome to SuperMall                |
+ --------------------------------------
+
+
+User Dashboard
+ --------------------------------------
+| Navbar: Home | Categories | Logout   |
+|--------------------------------------|
+|  Shop Offers Grid (with Filters)     |
+|  Compare Button                      |
+ --------------------------------------
+
+
+Admin Dashboard
+ --------------------------------------
+| Navbar: Home | Categories | Logout   |
+|--------------------------------------|
+|  Shop Offers Grid (with Filters)     |
+|  Compare Button                      |
+ --------------------------------------

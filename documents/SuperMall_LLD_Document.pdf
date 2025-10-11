@@ -1,0 +1,86 @@
+Objective:
+
+To define the detailed design of modules, database schema, data flow, and key functionalities of the SuperMall web app.
+
+Module Breakdown:
+
+Module	Description	Tech Used
+Authentication	Handles user/admin registration, login, and password reset.	Firebase Auth
+User Dashboard	Allows browsing, comparing, filtering offers & shops.	HTML, JS, Firestore
+Admin Dashboard	Manages shops/offers with CRUD operations.	HTML, JS, Firestore
+Logging	Records admin and user actions.	Firebase Firestore
+UI Animation	Landing animation & transitions.	CSS + JS
+Functional Flow (Detailed)
+User Flow
+
+Login/Register
+
+Dashboard opens → Fetch offers and shops from Firestore
+
+User selects category → Filtered offers displayed
+
+Compare offers → Side-by-side comparison
+
+Logout
+
+Admin Flow
+
+Login/Register as Admin
+
+Dashboard loads
+
+Add/Edit/Delete shops and offers
+
+Logs automatically recorded in Firestore
+
+Logout
+
+Database Design (Firestore)
+
+Collections:
+
+users
+
+{
+  "uid": "auto_id",
+  "email": "user@example.com",
+  "role": "user/admin",
+  "createdAt": "timestamp"
+}
+
+
+shops
+
+{
+  "shopId": "auto_id",
+  "name": "Reliance Trends",
+  "category": "Fashion",
+  "offers": [ "offer1", "offer2" ]
+}
+
+
+offers
+
+{
+  "offerId": "auto_id",
+  "title": "Buy 1 Get 1 Free",
+  "shopId": "linked_shop_id",
+  "discount": "50%",
+  "validTill": "date"
+}
+
+
+logs
+
+{
+  "logId": "auto_id",
+  "action": "Offer Added",
+  "userId": "uid",
+  "timestamp": "time"
+}
+
+Data Flow (LLD)
+
+Frontend (JS) → Firebase Auth → Firestore → Render data → Log actions
+
+Password Reset → sendPasswordResetEmail → Firebase Auth → Email sent
